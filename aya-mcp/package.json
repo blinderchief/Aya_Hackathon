@@ -1,0 +1,47 @@
+{
+  "name": "aya-mcp",
+  "version": "1.0.0",
+  "description": "Aya Wallet MCP Servers for Crypto AI Integration",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "nodemon server/index.js",
+    "test": "jest"
+  },
+  "keywords": [
+    "blockchain",
+    "cryptocurrency",
+    "AI",
+    "wallet",
+    "MCP",
+    "Hedera",
+    "Ethereum",
+    "Solana"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "@hashgraph/sdk": "^2.30.0",
+    "@solana/web3.js": "^1.77.3",
+    "axios": "^1.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "ethers": "^6.7.1",
+    "express": "^4.18.2",
+    "redis": "^4.6.8",
+    "web3": "^4.1.1"
+  },
+  "devDependencies": {
+    "jest": "^29.6.4",
+    "nodemon": "^3.0.1"
+  },
+  "overrides": {
+    "glob": "^10.3.3",
+    "rimraf": "^5.0.1",
+    "uuid": "^9.0.0",
+    "multibase": "npm:multiformats@^12.0.1",
+    "multicodec": "npm:multiformats@^12.0.1",
+    "cids": "npm:multiformats@^12.0.1"
+  }
+}

@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aya Wallet | AI-Powered Crypto Transactions</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap">
+  <style>
+    :root {
+      --primary-color: #0d2d53;
+      --secondary-color: #1a73e8;
+      --accent-color: #f7931a;
+      --text-color: #333333;
+      --light-gray: #f5f5f5;
+      --medium-gray: #e0e0e0;
+      --dark-gray: #757575;
+      --error-color: #d32f2f;
+      --success-color: #388e3c;
+      --border-radius: 4px;
+      --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Open Sans', sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background-color: #ffffff;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    header {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .header-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      color: white;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo span {
+      color: var(--accent-color);
+    }
+    
+    nav ul {
+      display: flex;
+      list-style-type: none;
+    }
+    
+    nav ul li {
+      margin-left: 20px;
+    }
+    
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s ease;
+    }
+    
+    nav ul li a:hover {
+      color: var(--accent-color);
+    }
+    
+    .hero {
+      padding: 60px 0;
+      background-color: var(--light-gray);
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+    }
+    
+    .hero p {
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto 30px;
+      color: var(--dark-gray);
+    }
+    
+    .chat-interface {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: var(--box-shadow);
+    }
+    
+    .chat-messages {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+      padding: 10px;
+      border: 1px solid var(--medium-gray);
+      border-radius: var(--border-radius);
+    }
+    
+    .message {
+      margin-bottom: 15px;
+      padding: 10px 15px;
+      border-radius: var(--border-radius);
+      max-width: 80%;
+    }
+    
+    .user-message {
+      background-color: var(--primary-color);
+      color: white;
+      margin-left: auto;
+      border-radius: 18px 18px 0 18px;
+    }
+    
+    .ai-message {
+      background-color: var(--light-gray);
+      color: var(--text-color);
+      margin-right: auto;
+      border-radius: 18px 18px 18px 0;
+    }
+    
+    .message-input {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .message-input input {
+      flex: 1;
+      padding: 12px 15px;
+      border: 1px solid var(--medium-gray);
+      border-radius: var(--border-radius);
+      font-size: 16px;
+    }
+    
+    .message-input button {
+      padding: 12px 20px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+    }
+    
+    .message-input button:hover {
+      background-color: #0a2242;
+    }
+    
+    .features {
+      padding: 60px 0;
+      background-color: white;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+      color: var(--primary-color);
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    
+    .feature-card {
+      padding: 30px;
+      background-color: var(--light-gray);
+      border-radius: var(--border-radius);
+      box-shadow: var(--box-shadow);
+      transition: transform 0.3s ease;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .feature-card h3 {
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+    
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 15px;
+      color: var(--secondary-color);
+    }
+    
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: white;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .transaction-details {
+      background-color: var(--light-gray);
+      padding: 15px;
+      border-radius: var(--border-radius);
+      margin-top: 10px;
+    }
+    
+    .transaction-details h4 {
+      margin-bottom: 10px;
+      color: var(--primary-color);
+    }
+    
+    .transaction-details p {
+      margin-bottom: 5px;
+    }
+    
+    .transaction-status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: var(--border-radius);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    
+    .status-success {
+      background-color: rgba(56, 142, 60, 0.2);
+      color: var(--success-color);
+    }
+    
+    .status-pending {
+      background-color: rgba(245, 124, 0, 0.2);
+      color: #f57c00;
+    }
+    
+    .status-error {
+      background-color: rgba(211, 47, 47, 0.2);
+      color: var(--error-color);
+    }
+    
+    footer {
+      background-color: var(--primary-color);
+      color: white;
+      padding: 40px 0;
+      text-align: center;
+    }
+    
+    .footer-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .footer-links a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    
+    .footer-links a:hover {
+      color: var(--accent-color);
+    }
+    
+    .footer-text {
+      margin-top: 20px;
+      color: var(--medium-gray);
+    }
+    
+    @media (max-width: 768px) {
+      .header-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      nav ul {
+        margin-top: 20px;
+      }
+      
+      .hero h1 {
+        font-size: 28px;
+      }
+      
+      .hero p {
+        font-size: 16px;
+      }
+      
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Loading spinner */
+    .spinner {
+      display: inline-block;
+      position: relative;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto;
+    }
+    .spinner div {
+      position: absolute;
+      border: 4px solid var(--primary-color);
+      opacity: 1;
+      border-radius: 50%;
+      animation: spinner 1s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+    }
+    .spinner div:nth-child(2) {
+      animation-delay: -0.5s;
+    }
+    @keyframes spinner {
+      0% {
+        top: 36px;
+        left: 36px;
+        width: 0;
+        height: 0;
+        opacity: 1;
+      }
+      100% {
+        top: 0px;
+        left: 0px;
+        width: 72px;
+        height: 72px;
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <a href="#" class="logo">Aya<span>Wallet</span></a>
+        <nav>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>AI-Powered Crypto Transactions</h1>
+      <p>Simply tell Aya what you want to do with your crypto, and our AI will handle the rest. Book flights, swap tokens, create assets on Hedera, bridge across chains, and more.</p>
+    </div>
+  </section>
+
+  <section class="chat-interface">
+    <div class="container">
+      <div class="chat-messages" id="chat-messages">
+        <div class="message ai-message">
+          Hi there! I'm Aya, your AI crypto assistant. How can I help you today? Try asking me to book a flight, swap tokens, or create a token on Hedera.
+        </div>
+      </div>
+      <div class="message-input">
+        <input type="text" id="user-input" placeholder="Type your request here (e.g., 'Book a flight to Paris')">
+        <button id="send-btn">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <h2 class="section-title">Key Features</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">✈️</div>
+          <h3>Booking MCP</h3>
+          <p>Book flights and hotels with cryptocurrency. Simply tell Aya your travel plans, and our AI will handle the booking and payment process.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔄</div>
+          <h3>Cross-Chain Bridge</h3>
+          <p>Bridge assets across Ethereum, Solana, and Hedera with a simple prompt. No need to navigate complex bridge interfaces.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Hedera Operations</h3>
+          <p>Create tokens, submit consensus messages, and deploy smart contracts on Hedera's high-performance network.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💱</div>
+          <h3>DeFi Swaps</h3>
+          <p>Swap tokens on DEXes like Uniswap and Serum with the best rates, automatically comparing prices across platforms.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🖼️</div>
+          <h3>NFT Auctions</h3>
+          <p>Bid on NFTs across marketplaces like OpenSea and Magic Eden, with intelligent filtering for rarity and price.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Secure Transactions</h3>
+          <p>All transactions require explicit user approval, with multi-signature support for high-value transfers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">About Aya Wallet</h2>
+      <p style="text-align: center; max-width: 800px; margin: 0 auto 30px;">
+        Aya Wallet is a next-generation cryptocurrency wallet with an integrated AI agent powered by ElizaOS. Our Model Context Protocol (MCP) servers enable natural language processing for crypto transactions, making blockchain technology accessible to everyone.
+      </p>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-content">
+        <a href="#" class="logo" style="margin-bottom: 20px;">Aya<span>Wallet</span></a>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">Support</a>
+          <a href="#">Careers</a>
+        </div>
+        <p class="footer-text">© 2025 Aya Wallet. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const chatMessages = document.getElementById('chat-messages');
+      const userInput = document.getElementById('user-input');
+      const sendBtn = document.getElementById('send-btn');
+      
+      // Sample user data (in a real app, this would be retrieved securely)
+      const userDetails = {
+        userId: 'user123',
+        walletAddresses: {
+          ethereum: '0x1234567890abcdef1234567890abcdef12345678',
+          solana: 'DFvGgxNxS8xmWVNNAiWNxCjk9qiA5hpvDH8mUc7TbciA',
+          hedera: '0.0.123456'
+        },
+        preferences: {
+          preferredChain: 'ethereum',
+          preferredToken: 'USDC',
+          riskTolerance: 'medium'
+        }
+      };
+      
+      // Add event listeners
+      sendBtn.addEventListener('click', sendMessage);
+      userInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          sendMessage();
+        }
+      });
+      
+      // Function to send user message to the server
+      function sendMessage() {
+        const message = userInput.value.trim();
+        if (message === '') return;
+        
+        // Add user message to chat
+        addMessage(message, 'user');
+        
+        // Clear input
+        userInput.value = '';
+        
+        // Add loading indicator
+        const loadingId = addLoadingMessage();
+        
+        // Send request to server
+        fetch('/api/mcp', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            prompt: message,
+            userDetails
+          })
+        })
+        .then(response => response.json())
+        .then(data => {
+          // Remove loading indicator
+          removeLoadingMessage(loadingId);
+          
+          // Add AI response to chat
+          if (data.success === false) {
+            addMessage(data.message || data.error, 'ai');
+          } else {
+            // If there's a specific message in the response, use that
+            if (data.message) {
+              addMessage(data.message, 'ai');
+            } else {
+              // Otherwise, construct a message based on the response type
+              let responseMessage = '';
+              
+              if (data.bookingId) {
+                // Booking response
+                responseMessage = `✅ Booking confirmed! Your booking ID is ${data.bookingId}.`;
+                if (data.details) {
+                  if (data.details.airline) {
+                    responseMessage += ` You're all set for your flight with ${data.details.airline} from ${data.details.origin} to ${data.details.destination}.`;
+                  } else if (data.details.name) {
+                    responseMessage += ` You're all set for your stay at ${data.details.name} in ${data.details.address}.`;
+                  }
+                }
+              } else if (data.tokenId) {
+                // Token creation response
+                responseMessage = `✅ Token created successfully! Your token ID is ${data.tokenId}. The token ${data.name} (${data.symbol}) has been created with an initial supply of ${data.initialSupply}.`;
+              } else if (data.sourceChain) {
+                // Bridge response
+                responseMessage = `✅ Bridge transaction initiated! ${data.amount} ${data.token} is being transferred from ${data.sourceChain} to ${data.destinationChain}. Estimated completion time: ${data.estimatedTime}.`;
+              } else if (data.inputAmount) {
+                // Swap response
+                responseMessage = `✅ Swap executed successfully! You swapped ${data.inputAmount} ${data.sourceToken} for ${data.outputAmount} ${data.destinationToken} on ${data.dex}.`;
+              } else if (data.nftName) {
+                // NFT bid response
+                responseMessage = `✅ Bid placed successfully! You bid ${data.bidAmount} ${data.currency} on ${data.nftName} from the ${data.collection} collection on ${data.marketplace}.`;
+              } else {
+                // Generic success response
+                responseMessage = `✅ Your request was processed successfully!`;
+              }
+              
+              // Add transaction details if available
+              if (data.txHash) {
+                responseMessage += `\n\nTransaction hash: ${data.txHash}`;
+              }
+              
+              addMessage(responseMessage, 'ai');
+              
+              // If there's transaction details, add them as a separate message
+              if (data.txHash) {
+                addTransactionDetails(data);
+              }
+            }
+          }
+        })
+        .catch(error => {
+          console.error('Error:', error);
+          // Remove loading indicator
+          removeLoadingMessage(loadingId);
+          // Add error message
+          addMessage('Sorry, there was an error processing your request. Please try again.', 'ai');
+        });
+      }
+      
+      // Function to add a message to the chat
+      function addMessage(text, sender) {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message');
+        messageDiv.classList.add(sender === 'user' ? 'user-message' : 'ai-message');
+        
+        // Replace newlines with <br> tags
+        text = text.replace(/\n/g, '<br>');
+        
+        messageDiv.innerHTML = text;
+        chatMessages.appendChild(messageDiv);
+        
+        // Scroll to bottom
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+      
+      // Function to add a loading message
+      function addLoadingMessage() {
+        const loadingId = 'loading-' + Date.now();
+        const loadingDiv = document.createElement('div');
+        loadingDiv.classList.add('message', 'ai-message');
+        loadingDiv.id = loadingId;
+        
+        const spinnerDiv = document.createElement('div');
+        spinnerDiv.classList.add('spinner');
+        spinnerDiv.innerHTML = '<div></div><div></div>';
+        
+        loadingDiv.appendChild(spinnerDiv);
+        chatMessages.appendChild(loadingDiv);
+        
+        // Scroll to bottom
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+        
+        return loadingId;
+      }
+      
+      // Function to remove loading message
+      function removeLoadingMessage(id) {
+        const loadingDiv = document.getElementById(id);
+        if (loadingDiv) {
+          loadingDiv.remove();
+        }
+      }
+      
+      // Function to add transaction details
+      function addTransactionDetails(data) {
+        const detailsDiv = document.createElement('div');
+        detailsDiv.classList.add('message', 'ai-message');
+        
+        let detailsHtml = '<div class="transaction-details">';
+        detailsHtml += '<h4>Transaction Details</h4>';
+        
+        // Add transaction hash
+        if (data.txHash) {
+          detailsHtml += `<p><strong>Transaction Hash:</strong> ${data.txHash}</p>`;
+        }
+        
+        // Add transaction status
+        detailsHtml += `<p><strong>Status:</strong> <span class="transaction-status status-success">Success</span></p>`;
+        
+        // Add specific details based on transaction type
+        if (data.bookingId) {
+          // Booking details
+          detailsHtml += `<p><strong>Booking ID:</strong> ${data.bookingId}</p>`;
+          if (data.details) {
+            if (data.details.airline) {
+              detailsHtml += `<p><strong>Airline:</strong> ${data.details.airline}</p>`;
+              detailsHtml += `<p><strong>Flight:</strong> ${data.details.origin} to ${data.details.destination}</p>`;
+              detailsHtml += `<p><strong>Departure:</strong> ${data.details.departure}</p>`;
+              detailsHtml += `<p><strong>Price:</strong> ${data.details.price} ${data.details.currency}</p>`;
+            } else if (data.details.name) {
+              detailsHtml += `<p><strong>Hotel:</strong> ${data.details.name}</p>`;
+              detailsHtml += `<p><strong>Address:</strong> ${data.details.address}</p>`;
+              detailsHtml += `<p><strong>Room Type:</strong> ${data.details.roomType}</p>`;
+              detailsHtml += `<p><strong>Price:</strong> ${data.details.price} ${data.details.currency} per night</p>`;
+            }
+          }
+        } else if (data.tokenId) {
+          // Token creation details
+          detailsHtml += `<p><strong>Token ID:</strong> ${data.tokenId}</p>`;
+          detailsHtml += `<p><strong>Name:</strong> ${data.name}</p>`;
+          detailsHtml += `<p><strong>Symbol:</strong> ${data.symbol}</p>`;
+          detailsHtml += `<p><strong>Initial Supply:</strong> ${data.initialSupply}</p>`;
+        } else if (data.sourceChain) {
+          // Bridge details
+          detailsHtml += `<p><strong>Source Chain:</strong> ${data.sourceChain}</p>`;
+          detailsHtml += `<p><strong>Destination Chain:</strong> ${data.destinationChain}</p>`;
+          detailsHtml += `<p><strong>Amount:</strong> ${data.amount} ${data.token}</p>`;
+          detailsHtml += `<p><strong>Estimated Time:</strong> ${data.estimatedTime}</p>`;
+        } else if (data.inputAmount) {
+          // Swap details
+          detailsHtml += `<p><strong>Input:</strong> ${data.inputAmount} ${data.sourceToken}</p>`;
+          detailsHtml += `<p><strong>Output:</strong> ${data.outputAmount} ${data.destinationToken}</p>`;
+          detailsHtml += `<p><strong>Exchange:</strong> ${data.dex}</p>`;
+        } else if (data.nftName) {
+          // NFT bid details
+          detailsHtml += `<p><strong>NFT:</strong> ${data.nftName}</p>`;
+          detailsHtml += `<p><strong>Collection:</strong> ${data.collection}</p>`;
+          detailsHtml += `<p><strong>Bid Amount:</strong> ${data.bidAmount} ${data.currency}</p>`;
+          detailsHtml += `<p><strong>Marketplace:</strong> ${data.marketplace}</p>`;
+          if (data.expirationTime) {
+            detailsHtml += `<p><strong>Expires:</strong> ${new Date(data.expirationTime).toLocaleString()}</p>`;
+          }
+        }
+        
+        detailsHtml += '</div>';
+        detailsDiv.innerHTML = detailsHtml;
+        
+        chatMessages.appendChild(detailsDiv);
+        
+        // Scroll to bottom
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+    });
+  </script>
+</body>
+</html>
